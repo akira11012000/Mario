@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>マリオのミッションカード</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      padding: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      padding: 20px 18px 20px;
+    }
+
+    .title-box {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .title-main {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #ff5b5b;
+    }
+
+    .title-sub {
+      font-size: 0.85rem;
+      margin-top: 4px;
+      color: #555;
+    }
+
+    .mario-icon {
+      font-size: 2.4rem;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .mission-card {
+      margin-top: 12px;
+      border-radius: 20px;
+      padding: 16px 14px;
+      background: linear-gradient(135deg, #ffe66d, #feb47b);
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.6);
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-label {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e25b00;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .mission-text {
+      margin-top: 18px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #5b3200;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .mission-note {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #4a3b2a;
+    }
+
+    .btn-row {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 10px 18px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.18);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, #ff7b7b, #ffb84d);
+      color: #fff;
+    }
+
+    .btn-sub {
+      background: #ffffff;
+      color: #444;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn span.icon {
+      font-size: 1.2rem;
+    }
+
+    .footer-text {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="mario-icon">🧢</div>
+      <div class="title-box">
+        <div class="title-main">マリオのミッションカード</div>
+        <div class="title-sub">カードのミッションを クリアしてみよう！</div>
+      </div>
+
+      <div class="mission-card">
+        <div class="mission-label">きょうのミッション</div>
+        <div id="missionText" class="mission-text">
+          ボタンをおして ミッションカードを ひいてね！
+        </div>
+        <div id="missionNote" class="mission-note"></div>
+      </div>
+
+      <div class="btn-row">
+        <button id="newMissionBtn" class="btn btn-main">
+          <span class="icon">🎴</span>
+          <span>もう１まい！</span>
+        </button>
+
+        <a href="index.html" class="btn btn-sub">
+          <span class="icon">🏠</span>
+          <span>メニューにもどる</span>
+        </a>
+      </div>
+
+      <div class="footer-text">
+        ※ ゲームをおわった ときに ひくと こうかてきだよ
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 4才向けのやさしいミッションのリスト
+    const missions = [
+      {
+        text: "ゲームを おしまいにして\nおみずを １ばい のんでみよう！",
+        note: "マリオも のどを うるおして パワーアップするよ！"
+      },
+      {
+        text: "ゲームきゅうけいタイム！\nかぞくのだれかと ハイタッチしよう！",
+        note: "ハイタッチで げんきパワー １０ばい！"
+      },
+      {
+        text: "５ぷんかん ソファや いすに すわって\nゆっくり やすんでみよう！",
+        note: "からだを やすめると ジャンプが もっとじょうずになるよ！"
+      },
+      {
+        text: "ゲームを とじてから\nおやつパワーを チャージしよう！",
+        note: "マリオも おやつで パワーアップするよ！"
+      },
+      {
+        text: "きょう あった たのしいことを\nひとつ おとなに おはなししてみよう！",
+        note: "マリオも ぼうけんの おはなしを だいすき！"
+      },
+      {
+        text: "ゲームの かわりに\nジャンプを １０かい してみよう！",
+        note: "スーパージャンプの れんしゅうだ！"
+      },
+      {
+        text: "めを とじて １０まで かぞえてみよう。\nゆっくり きゅうけいタイム！",
+        note: "こころも からだも ひとやすみ。"
+      },
+      {
+        text: "きょうの おへやを ちょっとだけ\nおかたづけしてみよう！",
+        note: "マリオのコースも かたづけが たいせつ！"
+      },
+      {
+        text: "ゲームの まえに １かい ふかぶか すって\n１かい ふーっと はいてみよう！",
+        note: "ふかく いきをすると おちつくよ。"
+      },
+      {
+        text: "だいすきな ぬいぐるみや おもちゃに\n『ただいま』って いってみよう！",
+        note: "マリオも なかまに あいさつするよ！"
+      }
+    ];
+
+    function pickRandomMission() {
+      const i = Math.floor(Math.random() * missions.length);
+      return missions[i];
+    }
+
+    function showNewMission() {
+      const mission = pickRandomMission();
+      const textEl = document.getElementById("missionText");
+      const noteEl = document.getElementById("missionNote");
+
+      textEl.textContent = mission.text;
+      noteEl.textContent = mission.note;
+    }
+
+    document.getElementById("newMissionBtn").addEventListener("click", showNewMission);
+
+    // ページを開いたときに １まい 自動でひく
+    window.addEventListener("load", showNewMission);
+  </script>
+</body>
+</html>

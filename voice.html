@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>マリオのおしゃべりメッセージ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #e0f7ff, #fef9ff);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      padding: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      padding: 20px 18px 20px;
+    }
+
+    .mario-icon {
+      font-size: 2.4rem;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .title-box {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .title-main {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #008cff;
+    }
+
+    .title-sub {
+      font-size: 0.85rem;
+      margin-top: 4px;
+      color: #555;
+    }
+
+    .message-view {
+      margin-top: 12px;
+      border-radius: 20px;
+      padding: 16px 14px;
+      background: linear-gradient(135deg, #b3e5fc, #e1bee7);
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.6);
+      min-height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .message-label {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0066aa;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .message-title {
+      margin-top: 22px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #123e57;
+    }
+
+    .message-text {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #123e57;
+      white-space: pre-line;
+    }
+
+    .btn-row {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 8px 14px;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.18);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: #fff;
+    }
+
+    .btn-sub {
+      background: #ffffff;
+      color: #444;
+    }
+
+    .btn span.icon {
+      font-size: 1.1rem;
+    }
+
+    .voice-list-title {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #555;
+      text-align: center;
+    }
+
+    .voice-list {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .voice-item-btn {
+      border-radius: 14px;
+      padding: 8px 8px;
+      border: none;
+      background: #f3f7ff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .voice-item-btn.active {
+      background: #cfe4ff;
+      color: #003f7f;
+    }
+
+    .footer-text {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #666;
+    }
+
+    /* audio コントロールはデバッグ用に表示 */
+    #audioPlayer {
+      width: 100%;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="mario-icon">🧢🎧</div>
+      <div class="title-box">
+        <div class="title-main">マリオのおしゃべりメッセージ</div>
+        <div class="title-sub">えらんで おして、こえを きいてみよう！</div>
+      </div>
+
+      <!-- メッセージ画面 -->
+      <div class="message-view">
+        <div class="message-label">えらんだメッセージ</div>
+        <div id="msgTitle" class="message-title">
+          ボタンを おすと マリオが はなしかけてくるよ！
+        </div>
+        <div id="msgText" class="message-text"></div>
+      </div>
+
+      <!-- 再生・停止ボタン -->
+      <div class="btn-row">
+        <button id="playBtn" class="btn btn-main">
+          <span class="icon"▶️</span>
+          <span>さいせい</span>
+        </button>
+        <button id="stopBtn" class="btn btn-sub">
+          <span class="icon">⏹</span>
+          <span>とめる</span>
+        </button>
+        <a href="index.html" class="btn btn-sub">
+          <span class="icon">🏠</span>
+          <span>メニューにもどる</span>
+        </a>
+      </div>
+
+      <!-- メッセージ選択 -->
+      <div class="voice-list-title">メッセージを えらんでね</div>
+      <div id="voiceList" class="voice-list">
+        <!-- JSでボタンをつくる -->
+      </div>
+
+      <div class="footer-text">
+        ※ 音声ファイル（mp3）を <code>assets/audio/</code> に いれてつかいます
+      </div>
+
+      <!-- デバッグ用にコントロールを表示 -->
+      <audio id="audioPlayer" controls></audio>
+    </div>
+  </div>
+
+  <script>
+    // ★ マリオ風メッセージの一覧（mp3 を指定）
+    const messages = [
+      {
+        id: "msg1",
+        label: "ゲームおつかれ！",
+        title: "ゲーム、おつかれさま！",
+        text: "やぁ！マリオだよ！\nきょうも いっぱい あそんだね！\nこんどは からだを やすめて、\nパワーを ためよう！",
+        audio: "assets/audio/msg1.mp3"
+      },
+      {
+        id: "msg2",
+        label: "やすみパワー",
+        title: "やすみパワーを チャージ！",
+        text: "オッケー！マリオだよ！\nずっと ゲームを していると、\nめと あたまが つかれちゃうんだ。\nちょっと おやすみして、\nパワーアップ しよう！",
+        audio: "assets/audio/msg2.mp3"
+      },
+      {
+        id: "msg3",
+        label: "ほんものぼうけん",
+        title: "つぎは ほんもののぼうけん！",
+        text: "マリオだよ！\nゲームのぼうけんは いったん おしまい！\nつぎは おへやや おそとで、\nほんものの ぼうけんに でかけよう！",
+        audio: "assets/audio/msg3.mp3"
+      },
+      {
+       id: "msg4",
+        label: "おやつタイム",
+        title: "おやつパワーを たべよう！",
+        text: "ヒャッホー！マリオだよ！\nいまから ぼくは おやつタイム！\n〇〇くん（ちゃん）も、\nゲームを とじて おやつパワーを\nチャージしよう！",
+        audio: "assets/audio/msg4.mp3"
+      },
+      {
+        id: "msg5",
+        label: "ねるまえモード",
+        title: "ねるまえ モードに きりかえ！",
+        text: "やぁ、マリオだよ！\nもう ねるじかんが ちかいかな？\nゲームを おわって、\nはみがきして、パジャマに きがえて、\nねるまえモードに きりかえよう！",
+        audio: "assets/audio/msg5.mp3"
+      }
+    ];
+
+    const audioPlayer = document.getElementById("audioPlayer");
+    const msgTitle = document.getElementById("msgTitle");
+    const msgText = document.getElementById("msgText");
+    const voiceList = document.getElementById("voiceList");
+    const playBtn = document.getElementById("playBtn");
+    const stopBtn = document.getElementById("stopBtn");
+
+    let currentMessageId = null;
+
+    // メッセージリストのボタンをつくる
+    function renderVoiceList() {
+      voiceList.innerHTML = "";
+      messages.forEach((msg) => {
+        const btn = document.createElement("button");
+        btn.className = "voice-item-btn";
+        btn.dataset.id = msg.id;
+        btn.innerHTML = "🔊 " + msg.label;
+        btn.addEventListener("click", () => {
+          selectMessage(msg.id);
+        });
+        voiceList.appendChild(btn);
+      });
+    }
+
+    // メッセージを選択する
+    function selectMessage(id) {
+      const msg = messages.find((m) => m.id === id);
+      if (!msg) return;
+
+      currentMessageId = id;
+      msgTitle.textContent = msg.title;
+      msgText.textContent = msg.text;
+
+      // active クラスの付け替え
+      Array.from(document.querySelectorAll(".voice-item-btn")).forEach((b) => {
+        if (b.dataset.id === id) {
+          b.classList.add("active");
+        } else {
+          b.classList.remove("active");
+        }
+      });
+
+      // audio 準備
+      audioPlayer.src = msg.audio;
+    }
+
+    // 再生ボタン
+    playBtn.addEventListener("click", () => {
+      if (!currentMessageId) {
+        // まだ何も選ばれていない場合、最初のメッセージを選ぶ
+        selectMessage(messages[0].id);
+      }
+      audioPlayer.currentTime = 0;
+      audioPlayer.play().catch((e) => {
+        console.log("再生できませんでした:", e);
+      });
+    });
+
+    // 停止ボタン
+    stopBtn.addEventListener("click", () => {
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+    });
+
+    // ページ読み込み時にリストだけ描画
+    window.addEventListener("load", () => {
+      renderVoiceList();
+    });
+  </script>
+</body>
+</html>

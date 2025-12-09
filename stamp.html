@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>きゅうけいスタンプラリー</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fdfbfb, #e0ffe4);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      padding: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      padding: 20px 18px 20px;
+    }
+
+    .mario-icon {
+      font-size: 2.4rem;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .title-box {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .title-main {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #00a85f;
+    }
+
+    .title-sub {
+      font-size: 0.85rem;
+      margin-top: 4px;
+      color: #555;
+    }
+
+    /* スタンプエリア */
+    .stamp-board {
+      margin-top: 10px;
+      padding: 12px 10px 10px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #b2f7c4, #fdfbfb);
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.7);
+    }
+
+    .stamp-label {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f6b3d;
+      margin-bottom: 8px;
+    }
+
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      justify-items: center;
+    }
+
+    .stamp-slot {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px dashed #7bcf9a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #f5a623;
+      background: rgba(255, 255, 255, 0.9);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.1s ease;
+    }
+
+    .stamp-slot span.num {
+      position: absolute;
+      bottom: 4px;
+      right: 6px;
+      font-size: 0.65rem;
+      color: #4a8c66;
+      opacity: 0.8;
+    }
+
+    .stamp-slot.stamped {
+      border-style: solid;
+      background: radial-gradient(circle at 30% 30%, #fff6d5, #ffe19f);
+      transform: scale(1.02);
+    }
+
+    .stamp-slot.stamped::before {
+      content: "⭐";
+      font-size: 1.6rem;
+      animation: pop 0.25s ease-out;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.2);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* カウンタとメッセージ */
+    .counter {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f6b3d;
+    }
+
+    .message {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #444;
+      min-height: 1.3em;
+      white-space: pre-line;
+    }
+
+    .celebrate {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #e67e22;
+    }
+
+    .btn-row {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 9px 16px;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.18);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn span.icon {
+      font-size: 1.1rem;
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, #34e89e, #0f9b0f);
+      color: #fff;
+    }
+
+    .btn-sub {
+      background: #ffffff;
+      color: #444;
+    }
+
+    .btn-alert {
+      background: #ffeaea;
+      color: #c0392b;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer-text {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #666;
+    }
+
+    .small-note {
+      font-size: 0.7rem;
+      color: #999;
+      text-align: center;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="mario-icon">🧢⭐</div>
+      <div class="title-box">
+        <div class="title-main">きゅうけいスタンプラリー</div>
+        <div class="title-sub">ゲームを おわらせられたら スタンプ１こ！</div>
+      </div>
+
+      <!-- スタンプボード -->
+      <div class="stamp-board">
+        <div class="stamp-label">スタンプを １０こ あつめよう！</div>
+        <div id="stampGrid" class="stamp-grid">
+          <!-- JSで 10こ つくる -->
+        </div>
+      </div>
+
+      <!-- カウンタ・メッセージ -->
+      <div id="counter" class="counter"></div>
+      <div id="message" class="message"></div>
+      <div id="celebrate" class="celebrate"></div>
+
+      <!-- ボタン -->
+      <div class="btn-row">
+        <button id="addStampBtn" class="btn btn-main">
+          <span class="icon">⭐</span>
+          <span>スタンプを おす</span>
+        </button>
+
+        <a href="index.html" class="btn btn-sub">
+          <span class="icon">🏠</span>
+          <span>メニューにもどる</span>
+        </a>
+
+        <button id="resetBtn" class="btn btn-alert">
+          <span class="icon">🔒</span>
+          <span>リセット（おとなよう）</span>
+        </button>
+      </div>
+
+      <div class="footer-text">
+        ※ スタンプの かずは スマホのなかに きおくされます
+      </div>
+      <div class="small-note">
+        （ブラウザのデータを けすと リセットされます）
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_STAMPS = 10;
+    const STORAGE_KEY = "rest_stamp_count_v1";
+
+    const stampGrid = document.getElementById("stampGrid");
+    const counterEl = document.getElementById("counter");
+    const messageEl = document.getElementById("message");
+    const celebrateEl = document.getElementById("celebrate");
+    const addStampBtn = document.getElementById("addStampBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let stampCount = 0;
+
+    // スタンプスロットを 10こ 作る
+    function createStampSlots() {
+      stampGrid.innerHTML = "";
+      for (let i = 0; i < MAX_STAMPS; i++) {
+        const slot = document.createElement("div");
+        slot.className = "stamp-slot";
+        const num = document.createElement("span");
+        num.className = "num";
+        num.textContent = i + 1;
+        slot.appendChild(num);
+        stampGrid.appendChild(slot);
+      }
+    }
+
+    // ローカルストレージから読み込み
+    function loadStampCount() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved !== null) {
+        const n = parseInt(saved, 10);
+        if (!isNaN(n) && n >= 0 && n <= MAX_STAMPS) {
+          stampCount = n;
+        }
+      }
+    }
+
+    // ローカルストレージに保存
+    function saveStampCount() {
+      localStorage.setItem(STORAGE_KEY, String(stampCount));
+    }
+
+    // 画面を更新
+    function render() {
+      const slots = document.querySelectorAll(".stamp-slot");
+      slots.forEach((slot, index) => {
+        if (index < stampCount) {
+          slot.classList.add("stamped");
+        } else {
+          slot.classList.remove("stamped");
+        }
+      });
+
+      counterEl.textContent = `いまの スタンプ： ${stampCount} / ${MAX_STAMPS}`;
+
+      if (stampCount === 0) {
+        messageEl.textContent = "ゲームを おわらせられたら、スタンプを おしてみよう！";
+        celebrateEl.textContent = "";
+      } else if (stampCount < MAX_STAMPS) {
+        messageEl.textContent = "いいね！ つぎも ゲームを おわったら スタンプを おしてみよう！";
+        celebrateEl.textContent = "";
+      } else {
+        messageEl.textContent = "スタンプが １０こ あつまったよ！";
+        celebrateEl.textContent = "🎉 マリオから のごほうびデー！ 🎉\nとくべつな あそびや おやつを きめよう！";
+      }
+    }
+
+    // スタンプ追加
+    function addStamp() {
+      if (stampCount >= MAX_STAMPS) {
+        messageEl.textContent = "もう １０こ あつまっているよ！\nごほうびを たのしもう！";
+        return;
+      }
+      stampCount += 1;
+      saveStampCount();
+      render();
+    }
+
+    // リセット（おとな用）
+    function resetStamps() {
+      const ok = confirm("スタンプを ぜんぶ ０に もどしますか？\n（おとなだけ おしてください）");
+      if (!ok) return;
+      stampCount = 0;
+      saveStampCount();
+      render();
+    }
+
+    addStampBtn.addEventListener("click", addStamp);
+    resetBtn.addEventListener("click", resetStamps);
+
+    // 初期化
+    window.addEventListener("load", () => {
+      createStampSlots();
+      loadStampCount();
+      render();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>マリオからのメッセージメニュー</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4 40%, #fbc2eb 70%, #a1c4fd);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      padding: 16px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      padding: 20px 18px 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .title-main {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ff5b5b;
+      text-shadow: 0 2px 0 #ffffff;
+    }
+
+    .title-sub {
+      font-size: 0.9rem;
+      margin-top: 4px;
+      color: #555;
+    }
+
+    .mario-icon {
+      font-size: 2.6rem;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .menu-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 400px) {
+      .menu-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .menu-item {
+      border-radius: 18px;
+      padding: 14px 10px;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.18);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .menu-item span.icon {
+      font-size: 1.8rem;
+    }
+
+    .menu-item span.label {
+      line-height: 1.3;
+    }
+
+    .menu-item:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 各ボタンの色 */
+    .menu-mission {
+      background: linear-gradient(135deg, #ff7b7b, #ffb84d);
+    }
+
+    .menu-voice {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+    }
+
+    .menu-stamp {
+      background: linear-gradient(135deg, #34e89e, #0f9b0f);
+    }
+
+    .menu-treasure {
+      background: linear-gradient(135deg, #c471ed, #f64f59);
+    }
+
+    .footer-text {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #333;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="mario-icon">🧢</div>
+      <div class="title">
+        <div class="title-main">マリオからのメッセージ</div>
+        <div class="title-sub">あそびながら やすみタイムに きりかえよう！</div>
+      </div>
+
+      <div class="menu-grid">
+        <!-- ミッションカードを見る -->
+        <a href="missions.html" class="menu-item menu-mission">
+          <span class="icon">🎴</span>
+          <span class="label">マリオの<br>ミッションカード</span>
+        </a>
+
+        <!-- メッセージを聞く -->
+        <a href="voice.html" class="menu-item menu-voice">
+          <span class="icon">🎧</span>
+          <span class="label">マリオの<br>おしゃべりメッセージ</span>
+        </a>
+
+        <!-- 休憩スタンプラリー -->
+        <a href="stamp.html" class="menu-item menu-stamp">
+          <span class="icon">⭐</span>
+          <span class="label">きゅうけい<br>スタンプラリー</span>
+        </a>
+
+        <!-- マリオの宝箱 -->
+        <a href="treasure.html" class="menu-item menu-treasure">
+          <span class="icon">🎁</span>
+          <span class="label">マリオの<br>たからばこ</span>
+        </a>
+      </div>
+
+      <div class="footer-text">
+        ※ スマホを たて向きにしてあそんでね
+      </div>
+    </div>
+  </div>
+</body>
+</html>
